@@ -6,7 +6,7 @@ Package Title: 'ErrorHandler',
 Package Desc: 'Error handler for app'
 
 ### Gitlab info
-Gitlab link : none
+Gitlab link : https://lab.tog.co.id/sby/flutter-lib/error-handler
 
 ## Flutter Version
 Flutter Version: `3.13.0`  
@@ -16,5 +16,5 @@ Flutter Github Tag Desc : [flutter_releases] Flutter stable 3.13.0 Framework Che
 no environment variables yet
 
 ## Usage
-ErrorHandler.errorReport();
+will be update soon
 
