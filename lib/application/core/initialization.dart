@@ -1,3 +1,4 @@
+import 'package:dio/dio.dart';
 import 'package:error_handler/application/core/var.dart';
 
 class Initialization{
@@ -5,6 +6,10 @@ class Initialization{
   Future<void> setTelegram(String tokenTelegramPrivate, String chatIdTelegram) async {
     ErrorHandlerVar.tokenTelegramPrivate = tokenTelegramPrivate;
     ErrorHandlerVar.chatIdTelegram = chatIdTelegram;
+  }
+
+  Future<void> setErrorMessageFromBackend(String e) async {
+    ErrorHandlerVar.errorMessageFromBackend = e;
   }
 
   Future<void> setServerErrorHandler(Function setServerErrorHandler) async {

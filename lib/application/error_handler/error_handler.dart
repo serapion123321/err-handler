@@ -4,6 +4,7 @@ import 'dart:developer';
 
 import 'package:dio/dio.dart';
 import 'package:error_handler/application/core/var.dart';
+import 'package:flutter/foundation.dart';
 
 class ErrorHandler {
   /// Function when something error
@@ -20,15 +21,15 @@ class ErrorHandler {
 
   Future<void> errorReport(
       {DioError? dioError,
-      DioErrorType? errorType,
-      String? messageToUser,
-      Function? serverErrorHandler,
-      Function? notFoundErrorHandler,
-      Function? badRequestHandler,
-      Function? forbiddenErrorHandler,
-      Function? timeoutErrorHandler,
-      Function? unauthorizedErrorHandler,
-      Function? unexpectedErrorHandler,
+        DioErrorType? errorType,
+        String? messageToUser,
+        Function? serverErrorHandler,
+        Function? notFoundErrorHandler,
+        Function? badRequestHandler,
+        Function? forbiddenErrorHandler,
+        Function? timeoutErrorHandler,
+        Function? unauthorizedErrorHandler,
+        Function? unexpectedErrorHandler,
       }) async {
     try {
       switch (errorType) {
@@ -36,7 +37,7 @@ class ErrorHandler {
         case DioErrorType.receiveTimeout:
         case DioErrorType.sendTimeout:
 
-          /// connection timeout from client
+        /// connection timeout from client
           timeoutErrorHandler;
           sendTelegram(
               tokenPrivate: ErrorHandlerVar.tokenTelegramPrivate,
@@ -47,11 +48,12 @@ class ErrorHandler {
               statusNote: "Server Time Out With Type : ${errorType.toString()}",
               paramBody: '');
           break;
-        case DioErrorType.other:
-          /// use dioError if not null
+        case DioErrorType.response:
+        /// use dioError if not null
           if (dioError?.error != null) {
             if (dioError?.response?.statusCode == 500 ||
                 dioError?.response?.statusCode == 502 ||
+                dioError?.response?.statusCode == 503 ||
                 dioError?.response?.statusCode == 504) {
               /// 500 || 502 || 504
               serverErrorHandler ?? ErrorHandlerVar.serverErrorHandler;
@@ -70,7 +72,9 @@ class ErrorHandler {
             } else {
               unexpectedErrorHandler ?? ErrorHandlerVar.unexpectedErrorHandler;
             }
-            log("DioError type: $errorType");
+            if(kDebugMode){
+              log("DioError type: $errorType");
+            }
             sendTelegram(
                 tokenPrivate: ErrorHandlerVar.tokenTelegramPrivate,
                 chatId: ErrorHandlerVar.chatIdTelegram,
@@ -94,6 +98,26 @@ class ErrorHandler {
                 paramBody: '');
           }
           break;
+        case DioErrorType.other:
+          if(dioError?.error != null){
+            sendTelegram(
+                tokenPrivate: ErrorHandlerVar.tokenTelegramPrivate,
+                chatId: ErrorHandlerVar.chatIdTelegram,
+                url: dioError?.response?.requestOptions.path,
+                statusCode: dioError?.response?.statusCode ?? 0,
+                statusMessage: "Terjadi Unexpected Error",
+                statusNote: dioError?.message,
+                paramBody: '');
+          } else {
+            sendTelegram(
+                tokenPrivate: ErrorHandlerVar.tokenTelegramPrivate,
+                chatId: ErrorHandlerVar.chatIdTelegram,
+                url: '',
+                statusCode: 0,
+                statusMessage: "Terjadi Unexpected Error",
+                statusNote: dioError?.message,
+                paramBody: '');
+          }
         default:
           log("DioError type: $errorType");
       }
@@ -104,12 +128,12 @@ class ErrorHandler {
 
   Future<void> sendTelegram(
       {url,
-      statusCode,
-      statusMessage,
-      statusNote,
-      String? paramBody,
-      required String tokenPrivate,
-      required String chatId}) async {
+        statusCode,
+        statusMessage,
+        statusNote,
+        String? paramBody,
+        required String tokenPrivate,
+        required String chatId}) async {
     try {
       Dio().post(
         "https://api.telegram.org/$tokenPrivate/sendMessage?chat_id=$chatId&text=url: <b>$url</b>;\nerror_code: <b>$statusCode</b>;\nerror_message: <b>$statusMessage</b>;\nerror_note: <b>$statusNote</b>;\nparamBody: <b>$paramBody</b>;&parse_mode=html",
