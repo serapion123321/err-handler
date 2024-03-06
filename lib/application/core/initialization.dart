@@ -1,0 +1,33 @@
+import 'package:error_handler/application/core/var.dart';
+
+class Initialization{
+
+  Future<void> setTelegram(String tokenTelegramPrivate, String chatIdTelegram) async {
+    ErrorHandlerVar.tokenTelegramPrivate = tokenTelegramPrivate;
+    ErrorHandlerVar.chatIdTelegram = chatIdTelegram;
+  }
+
+  Future<void> setServerErrorHandler(Function setServerErrorHandler) async {
+    ErrorHandlerVar.serverErrorHandler = setServerErrorHandler;
+  }
+
+  Future<void> setBadRequestHandler(Function setBadRequestHandler) async {
+    ErrorHandlerVar.badRequestHandler = setBadRequestHandler;
+  }
+
+  Future<void> setNotFoundErrorHandler(Function setNotFoundErrorHandler) async {
+    ErrorHandlerVar.notFoundErrorHandler = setNotFoundErrorHandler;
+  }
+
+  Future<void> setForbiddenErrorHandler(Function setForbiddenErrorHandler) async {
+    ErrorHandlerVar.forbiddenErrorHandler = setForbiddenErrorHandler;
+  }
+
+  Future<void> setUnauthorizedErrorHandler(Function setUnauthorizedErrorHandler) async {
+    ErrorHandlerVar.unauthorizedErrorHandler = setUnauthorizedErrorHandler;
+  }
+
+  Future<void> setUnexpectedErrorHandler(Function setUnexpectedErrorHandler) async {
+    ErrorHandlerVar.unexpectedErrorHandler = setUnexpectedErrorHandler;
+  }
+}

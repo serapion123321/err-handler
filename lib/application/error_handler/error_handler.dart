@@ -3,6 +3,7 @@ library error_handler;
 import 'dart:developer';
 
 import 'package:dio/dio.dart';
+import 'package:error_handler/application/core/var.dart';
 
 class ErrorHandler {
   /// Function when something error
@@ -20,15 +21,15 @@ class ErrorHandler {
   Future<void> errorReport(
       {DioError? dioError,
       DioErrorType? errorType,
-      required String paramUrl,
-      required String tokenTelegramPrivate,
-      required String chatIdTelegram,
       String? messageToUser,
       Function? serverErrorHandler,
       Function? notFoundErrorHandler,
       Function? badRequestHandler,
       Function? forbiddenErrorHandler,
-      Function? timeoutErrorHandler}) async {
+      Function? timeoutErrorHandler,
+      Function? unauthorizedErrorHandler,
+      Function? unexpectedErrorHandler,
+      }) async {
     try {
       switch (errorType) {
         case DioErrorType.connectTimeout:
@@ -38,9 +39,9 @@ class ErrorHandler {
           /// connection timeout from client
           timeoutErrorHandler;
           sendTelegram(
-              tokenPrivate: tokenTelegramPrivate,
-              chatId: chatIdTelegram,
-              url: paramUrl,
+              tokenPrivate: ErrorHandlerVar.tokenTelegramPrivate,
+              chatId: ErrorHandlerVar.chatIdTelegram,
+              url: dioError?.response?.requestOptions.path,
               statusCode: 0,
               statusMessage: "ServerTimeOut",
               statusNote: "Server Time Out With Type : ${errorType.toString()}",
@@ -53,38 +54,48 @@ class ErrorHandler {
                 dioError?.response?.statusCode == 502 ||
                 dioError?.response?.statusCode == 504) {
               /// 500 || 502 || 504
-              serverErrorHandler;
+              serverErrorHandler ?? ErrorHandlerVar.serverErrorHandler;
             } else if (dioError?.response?.statusCode == 400) {
               /// 400
-              badRequestHandler;
+              badRequestHandler ?? ErrorHandlerVar.badRequestHandler;
             } else if (dioError?.response?.statusCode == 404) {
               /// 404
-              notFoundErrorHandler;
+              notFoundErrorHandler ?? ErrorHandlerVar.notFoundErrorHandler;
             } else if (dioError?.response?.statusCode == 403) {
               /// 403
-              forbiddenErrorHandler;
+              forbiddenErrorHandler ?? ErrorHandlerVar.forbiddenErrorHandler;
+            } else if(dioError?.response?.statusCode == 401){
+              /// 401
+              unauthorizedErrorHandler ?? ErrorHandlerVar.unauthorizedErrorHandler;
+            } else {
+              unexpectedErrorHandler ?? ErrorHandlerVar.unexpectedErrorHandler;
             }
+            log("DioError type: $errorType");
             sendTelegram(
-                tokenPrivate: tokenTelegramPrivate,
-                chatId: chatIdTelegram,
-                url: paramUrl,
+                tokenPrivate: ErrorHandlerVar.tokenTelegramPrivate,
+                chatId: ErrorHandlerVar.chatIdTelegram,
+                url: dioError?.response?.requestOptions.path,
                 statusCode: dioError?.response?.statusCode ?? 0,
                 statusMessage: messageToUser ??
                     "Maaf terjadi kesalahan",
                 statusNote: dioError?.message,
                 paramBody: dioError?.response?.requestOptions.data.toString());
           } else {
+            /// unexpected error
+            unexpectedErrorHandler ?? ErrorHandlerVar.unexpectedErrorHandler;
+            log("DioError type: $errorType");
             sendTelegram(
-                tokenPrivate: tokenTelegramPrivate,
-                chatId: chatIdTelegram,
-                url: paramUrl,
+                tokenPrivate: ErrorHandlerVar.tokenTelegramPrivate,
+                chatId: ErrorHandlerVar.chatIdTelegram,
+                url: '',
                 statusCode: 0,
-                statusMessage: "Maaf terjadi kesalahan",
+                statusMessage: "Terjadi Unexpected Error",
                 statusNote: dioError?.message,
                 paramBody: '');
           }
           break;
         default:
+          log("DioError type: $errorType");
       }
     } catch (er) {
       log("Error Report Failed, Error: $er");
