@@ -21,8 +21,6 @@ class ErrorHandler {
 
   Future<void> errorReport(
       {DioError? dioError,
-        DioErrorType? errorType,
-        String? messageToUser,
         Function? serverErrorHandler,
         Function? notFoundErrorHandler,
         Function? badRequestHandler,
@@ -32,7 +30,7 @@ class ErrorHandler {
         Function? unexpectedErrorHandler,
       }) async {
     try {
-      switch (errorType) {
+      switch (dioError?.type) {
         case DioErrorType.connectTimeout:
         case DioErrorType.receiveTimeout:
         case DioErrorType.sendTimeout:
@@ -45,7 +43,7 @@ class ErrorHandler {
               url: dioError?.response?.requestOptions.path,
               statusCode: 0,
               statusMessage: "ServerTimeOut",
-              statusNote: "Server Time Out With Type : ${errorType.toString()}",
+              statusNote: "Server Time Out With Type : ${dioError?.type}",
               paramBody: '');
           break;
         case DioErrorType.response:
@@ -73,21 +71,19 @@ class ErrorHandler {
               unexpectedErrorHandler ?? ErrorHandlerVar.unexpectedErrorHandler;
             }
             if(kDebugMode){
-              log("DioError type: $errorType");
+              log("DioError type: ${dioError?.type}");
             }
             sendTelegram(
                 tokenPrivate: ErrorHandlerVar.tokenTelegramPrivate,
                 chatId: ErrorHandlerVar.chatIdTelegram,
                 url: dioError?.response?.requestOptions.path,
                 statusCode: dioError?.response?.statusCode ?? 0,
-                statusMessage: messageToUser ??
-                    "Maaf terjadi kesalahan",
+                statusMessage: dioError?.response?.data ??
+                    "Tidak ada pesan error",
                 statusNote: dioError?.message,
                 paramBody: dioError?.response?.requestOptions.data.toString());
           } else {
-            /// unexpected error
-            unexpectedErrorHandler ?? ErrorHandlerVar.unexpectedErrorHandler;
-            log("DioError type: $errorType");
+            log("DioError type: ${dioError?.type}");
             sendTelegram(
                 tokenPrivate: ErrorHandlerVar.tokenTelegramPrivate,
                 chatId: ErrorHandlerVar.chatIdTelegram,
@@ -119,7 +115,7 @@ class ErrorHandler {
                 paramBody: '');
           }
         default:
-          log("DioError type: $errorType");
+          log("DioError type: ${dioError?.type}");
       }
     } catch (er) {
       log("Error Report Failed, Error: $er");
