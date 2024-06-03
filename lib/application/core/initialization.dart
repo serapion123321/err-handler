@@ -8,6 +8,11 @@ class Initialization{
     ErrorHandlerVar.chatIdTelegram = chatIdTelegram;
   }
 
+  Future<void> setDeviceData(String device, String appVersion) async {
+    ErrorHandlerVar.device = device;
+    ErrorHandlerVar.appVersion = appVersion;
+  }
+
   Future<void> setErrorMessageFromBackend(String e) async {
     ErrorHandlerVar.errorMessageFromBackend = e;
   }
