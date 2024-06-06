@@ -20,55 +20,55 @@ class ErrorHandler {
   /// 503 Service Unavailable - The server is currently unable to handle the request due to temporary overloading or maintenance of the server.
 
   Future<void> errorReport({
-    DioError? dioError,
-    Function(DioError er)? serverErrorHandler,
-    Function(DioError er)? notFoundErrorHandler,
-    Function(DioError er)? badRequestHandler,
-    Function(DioError er)? forbiddenErrorHandler,
-    Function(DioError er)? timeoutErrorHandler,
-    Function(DioError er)? unauthorizedErrorHandler,
-    Function(DioError er)? unexpectedErrorHandler,
+    DioException? dioException,
+    Function(DioException er)? serverErrorHandler,
+    Function(DioException er)? notFoundErrorHandler,
+    Function(DioException er)? badRequestHandler,
+    Function(DioException er)? forbiddenErrorHandler,
+    Function(DioException er)? timeoutErrorHandler,
+    Function(DioException er)? unauthorizedErrorHandler,
+    Function(DioException er)? unexpectedErrorHandler,
   }) async {
     try {
-      switch (dioError?.type) {
-        case DioErrorType.connectTimeout:
-        case DioErrorType.receiveTimeout:
-        case DioErrorType.sendTimeout:
+      switch (dioException?.type) {
+        case DioExceptionType.connectionTimeout:
+        case DioExceptionType.receiveTimeout:
+        case DioExceptionType.sendTimeout:
 
           /// connection timeout from client
           timeoutErrorHandler;
           sendTelegram(
               tokenPrivate: ErrorHandlerVar.tokenTelegramPrivate,
               chatId: ErrorHandlerVar.chatIdTelegram,
-              url: dioError?.response?.requestOptions.path,
+              url: dioException?.response?.requestOptions.path,
               statusCode: 0,
               statusMessage: "ServerTimeOut",
-              statusNote: "Server Time Out With Type : ${dioError?.type}",
+              statusNote: "Server Time Out With Type : ${dioException?.type}",
               device: ErrorHandlerVar.device,
               appVersion: ErrorHandlerVar.appVersion,
               env: kDebugMode ? "Debug" : "Release",
               paramBody: '');
           break;
-        case DioErrorType.response:
+        case DioExceptionType.badResponse:
 
           /// use dioError if not null
-          if (dioError?.error != null) {
-            if (dioError?.response?.statusCode == 500 ||
-                dioError?.response?.statusCode == 502 ||
-                dioError?.response?.statusCode == 503 ||
-                dioError?.response?.statusCode == 504) {
+          if (dioException?.error != null) {
+            if (dioException?.response?.statusCode == 500 ||
+                dioException?.response?.statusCode == 502 ||
+                dioException?.response?.statusCode == 503 ||
+                dioException?.response?.statusCode == 504) {
               /// 500 || 502 || 504
               serverErrorHandler ?? ErrorHandlerVar.serverErrorHandler;
-            } else if (dioError?.response?.statusCode == 400) {
+            } else if (dioException?.response?.statusCode == 400) {
               /// 400
               badRequestHandler ?? ErrorHandlerVar.badRequestHandler;
-            } else if (dioError?.response?.statusCode == 404) {
+            } else if (dioException?.response?.statusCode == 404) {
               /// 404
               notFoundErrorHandler ?? ErrorHandlerVar.notFoundErrorHandler;
-            } else if (dioError?.response?.statusCode == 403) {
+            } else if (dioException?.response?.statusCode == 403) {
               /// 403
               forbiddenErrorHandler ?? ErrorHandlerVar.forbiddenErrorHandler;
-            } else if (dioError?.response?.statusCode == 401) {
+            } else if (dioException?.response?.statusCode == 401) {
               /// 401
               unauthorizedErrorHandler ??
                   ErrorHandlerVar.unauthorizedErrorHandler;
@@ -76,44 +76,44 @@ class ErrorHandler {
               unexpectedErrorHandler ?? ErrorHandlerVar.unexpectedErrorHandler;
             }
             if (kDebugMode) {
-              log("DioError type: ${dioError?.type}");
+              log("DioError type: ${dioException?.type}");
             }
             sendTelegram(
                 tokenPrivate: ErrorHandlerVar.tokenTelegramPrivate,
                 chatId: ErrorHandlerVar.chatIdTelegram,
-                url: dioError?.response?.requestOptions.path,
-                statusCode: dioError?.response?.statusCode ?? 0,
+                url: dioException?.response?.requestOptions.path,
+                statusCode: dioException?.response?.statusCode ?? 0,
                 statusMessage:
-                    dioError?.response?.data ?? "Tidak ada pesan error",
-                statusNote: dioError?.message,
+                dioException?.response?.data ?? "Tidak ada pesan error",
+                statusNote: dioException?.message,
                 device: ErrorHandlerVar.device,
                 appVersion: ErrorHandlerVar.appVersion,
                 env: kDebugMode ? "Debug" : "Release",
-                paramBody: dioError?.response?.requestOptions.data.toString());
+                paramBody: dioException?.response?.requestOptions.data.toString());
           } else {
-            log("DioError type: ${dioError?.type}");
+            log("DioError type: ${dioException?.type}");
             sendTelegram(
                 tokenPrivate: ErrorHandlerVar.tokenTelegramPrivate,
                 chatId: ErrorHandlerVar.chatIdTelegram,
                 url: '',
                 statusCode: 0,
                 statusMessage: "Terjadi Unexpected Error",
-                statusNote: dioError?.message,
+                statusNote: dioException?.message,
                 device: ErrorHandlerVar.device,
                 appVersion: ErrorHandlerVar.appVersion,
                 env: kDebugMode ? "Debug" : "Release",
                 paramBody: '');
           }
           break;
-        case DioErrorType.other:
-          if (dioError?.error != null) {
+        case DioExceptionType.unknown:
+          if (dioException?.error != null) {
             sendTelegram(
                 tokenPrivate: ErrorHandlerVar.tokenTelegramPrivate,
                 chatId: ErrorHandlerVar.chatIdTelegram,
-                url: dioError?.response?.requestOptions.path,
-                statusCode: dioError?.response?.statusCode ?? 0,
+                url: dioException?.response?.requestOptions.path,
+                statusCode: dioException?.response?.statusCode ?? 0,
                 statusMessage: "Terjadi Unexpected Error",
-                statusNote: dioError?.message,
+                statusNote: dioException?.message,
                 device: ErrorHandlerVar.device,
                 appVersion: ErrorHandlerVar.appVersion,
                 env: kDebugMode ? "Debug" : "Release",
@@ -125,14 +125,14 @@ class ErrorHandler {
                 url: '',
                 statusCode: 0,
                 statusMessage: "Terjadi Unexpected Error",
-                statusNote: dioError?.message,
+                statusNote: dioException?.message,
                 device: ErrorHandlerVar.device,
                 appVersion: ErrorHandlerVar.appVersion,
                 env: kDebugMode ? "Debug" : "Release",
                 paramBody: '');
           }
         default:
-          log("DioError type: ${dioError?.type}");
+          log("DioError type: ${dioException?.type}");
       }
     } catch (er) {
       log("Error Report Failed, Error: $er");

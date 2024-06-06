@@ -1,4 +1,3 @@
-import 'package:dio/dio.dart';
 import 'package:error_handler/application/core/var.dart';
 
 class Initialization{
