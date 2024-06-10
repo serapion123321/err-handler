@@ -116,6 +116,14 @@ class ErrorHandler {
           }
         default:
           log("DioError type: ${dioError?.type}");
+          sendTelegram(
+              tokenPrivate: ErrorHandlerVar.tokenTelegramPrivate,
+              chatId: ErrorHandlerVar.chatIdTelegram,
+              url: '',
+              statusCode: 0,
+              statusMessage: "Terjadi Unexpected Error",
+              statusNote: dioError?.message,
+              paramBody: '');
       }
     } catch (er) {
       log("Error Report Failed, Error: $er");
