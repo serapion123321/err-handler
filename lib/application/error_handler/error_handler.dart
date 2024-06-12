@@ -50,9 +50,6 @@ class ErrorHandler {
               paramBody: '');
           break;
         case DioExceptionType.badResponse:
-
-          /// use dioError if not null
-          if (dioException?.error != null) {
             if (dioException?.response?.statusCode == 500 ||
                 dioException?.response?.statusCode == 502 ||
                 dioException?.response?.statusCode == 503 ||
@@ -90,20 +87,6 @@ class ErrorHandler {
                 appVersion: ErrorHandlerVar.appVersion,
                 env: kDebugMode ? "Debug" : "Release",
                 paramBody: dioException?.response?.requestOptions.data.toString());
-          } else {
-            log("DioError type: ${dioException?.type}");
-            sendTelegram(
-                tokenPrivate: ErrorHandlerVar.tokenTelegramPrivate,
-                chatId: ErrorHandlerVar.chatIdTelegram,
-                url: '',
-                statusCode: 0,
-                statusMessage: "Terjadi Unexpected Error",
-                statusNote: dioException?.message,
-                device: ErrorHandlerVar.device,
-                appVersion: ErrorHandlerVar.appVersion,
-                env: kDebugMode ? "Debug" : "Release",
-                paramBody: '');
-          }
           break;
         case DioExceptionType.unknown:
           if (dioException?.error != null) {
