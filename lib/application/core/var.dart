@@ -11,10 +11,10 @@ class ErrorHandlerVar{
   static String appVersion = '';
 
   /// Function StandAlone
-  static Function serverErrorHandler = (DioException er){};
-  static Function badRequestHandler = (DioException er){};
-  static Function notFoundErrorHandler = (DioException er){};
-  static Function forbiddenErrorHandler = (DioException er){};
-  static Function unauthorizedErrorHandler = (DioException er){};
-  static Function unexpectedErrorHandler = (DioException er){};
+  static Function serverErrorHandler = (){};
+  static Function badRequestHandler = (){};
+  static Function notFoundErrorHandler = (){};
+  static Function forbiddenErrorHandler = (){};
+  static Function unauthorizedErrorHandler = (){};
+  static Function unexpectedErrorHandler = (){};
 }
