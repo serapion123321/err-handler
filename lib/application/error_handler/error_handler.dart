@@ -21,13 +21,13 @@ class ErrorHandler {
 
   Future<void> errorReport({
     DioException? dioException,
-    Function()? serverErrorHandler,
-    Function()? notFoundErrorHandler,
-    Function()? badRequestHandler,
-    Function()? forbiddenErrorHandler,
-    Function()? timeoutErrorHandler,
-    Function()? unauthorizedErrorHandler,
-    Function()? unexpectedErrorHandler,
+    Function? serverErrorHandler,
+    Function? notFoundErrorHandler,
+    Function? badRequestHandler,
+    Function? forbiddenErrorHandler,
+    Function? timeoutErrorHandler,
+    Function? unauthorizedErrorHandler,
+    Function? unexpectedErrorHandler,
   }) async {
     try {
       switch (dioException?.type) {
