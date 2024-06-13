@@ -55,22 +55,21 @@ class ErrorHandler {
                 dioException?.response?.statusCode == 503 ||
                 dioException?.response?.statusCode == 504) {
               /// 500 || 502 || 504
-              serverErrorHandler ?? ErrorHandlerVar.serverErrorHandler;
+              serverErrorHandler;
             } else if (dioException?.response?.statusCode == 400) {
               /// 400
-              badRequestHandler ?? ErrorHandlerVar.badRequestHandler;
+              badRequestHandler;
             } else if (dioException?.response?.statusCode == 404) {
               /// 404
-              notFoundErrorHandler ?? ErrorHandlerVar.notFoundErrorHandler;
+              notFoundErrorHandler;
             } else if (dioException?.response?.statusCode == 403) {
               /// 403
-              forbiddenErrorHandler ?? ErrorHandlerVar.forbiddenErrorHandler;
+              forbiddenErrorHandler;
             } else if (dioException?.response?.statusCode == 401) {
               /// 401
-              unauthorizedErrorHandler ??
-                  ErrorHandlerVar.unauthorizedErrorHandler;
+              unauthorizedErrorHandler;
             } else {
-              unexpectedErrorHandler ?? ErrorHandlerVar.unexpectedErrorHandler;
+              unexpectedErrorHandler;
             }
             if (kDebugMode) {
               log("DioError type: ${dioException?.type}");
