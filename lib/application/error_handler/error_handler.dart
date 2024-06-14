@@ -130,6 +130,27 @@ class ErrorHandler {
     }
   }
 
+  Future<void> sendDocumentToTelegram(
+      String pathFile,
+      required String tokenPrivate,
+      required String chatId
+      ){
+      try{
+        dio.FormData formData = dio.FormData.fromMap({
+          "chat_id": chatId,
+          "document": await dio.MultipartFile.fromFile("$pathFile", filename:"$pathFile"),
+        });
+        await Dio().post(
+            "https://api.telegram.org/$tokenPrivate/sendDocument",
+            data: formData
+        ).then((value){
+          log("RESPONSE TELEGRAM = " value.toString());
+        });
+      } catch(er){
+        log(er.toString());
+      }
+  }
+
   Future<void> sendTelegram(
       {url,
         statusCode,
