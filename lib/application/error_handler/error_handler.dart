@@ -125,13 +125,13 @@ class ErrorHandler {
       String pathFile,
       String tokenPrivate,
       String chatId
-      ){
+      ) async {
       try{
         FormData formData = FormData.fromMap({
           "chat_id": chatId,
-          "document": await MultipartFile.fromFile("$pathFile", filename:"$pathFile"),
+          "document": MultipartFile.fromFile("$pathFile", filename:"$pathFile"),
         });
-        await Dio().post(
+        Dio().post(
             "https://api.telegram.org/$tokenPrivate/sendDocument",
             data: formData
         );
