@@ -50,42 +50,43 @@ class ErrorHandler {
               paramBody: '');
           break;
         case DioExceptionType.badResponse:
-            if (dioException?.response?.statusCode == 500 ||
-                dioException?.response?.statusCode == 502 ||
-                dioException?.response?.statusCode == 503 ||
-                dioException?.response?.statusCode == 504) {
-              /// 500 || 502 || 504
-              serverErrorHandler;
-            } else if (dioException?.response?.statusCode == 400) {
-              /// 400
-              badRequestHandler;
-            } else if (dioException?.response?.statusCode == 404) {
-              /// 404
-              notFoundErrorHandler;
-            } else if (dioException?.response?.statusCode == 403) {
-              /// 403
-              forbiddenErrorHandler;
-            } else if (dioException?.response?.statusCode == 401) {
-              /// 401
-              unauthorizedErrorHandler;
-            } else {
-              unexpectedErrorHandler;
-            }
-            if (kDebugMode) {
-              log("DioError type: ${dioException?.type}");
-            }
-            sendTelegram(
-                tokenPrivate: ErrorHandlerVar.tokenTelegramPrivate,
-                chatId: ErrorHandlerVar.chatIdTelegram,
-                url: dioException?.response?.requestOptions.path,
-                statusCode: dioException?.response?.statusCode ?? 0,
-                statusMessage:
-                dioException?.response?.data ?? "Tidak ada pesan error",
-                statusNote: dioException?.message,
-                device: ErrorHandlerVar.device,
-                appVersion: ErrorHandlerVar.appVersion,
-                env: kDebugMode ? "Debug" : "Release",
-                paramBody: dioException?.response?.requestOptions.data.toString());
+          if (dioException?.response?.statusCode == 500 ||
+              dioException?.response?.statusCode == 502 ||
+              dioException?.response?.statusCode == 503 ||
+              dioException?.response?.statusCode == 504) {
+            /// 500 || 502 || 504
+            serverErrorHandler;
+          } else if (dioException?.response?.statusCode == 400) {
+            /// 400
+            badRequestHandler;
+          } else if (dioException?.response?.statusCode == 404) {
+            /// 404
+            notFoundErrorHandler;
+          } else if (dioException?.response?.statusCode == 403) {
+            /// 403
+            forbiddenErrorHandler;
+          } else if (dioException?.response?.statusCode == 401) {
+            /// 401
+            unauthorizedErrorHandler;
+          } else {
+            unexpectedErrorHandler;
+          }
+          if (kDebugMode) {
+            log("DioError type: ${dioException?.type}");
+          }
+          sendTelegram(
+              tokenPrivate: ErrorHandlerVar.tokenTelegramPrivate,
+              chatId: ErrorHandlerVar.chatIdTelegram,
+              url: dioException?.response?.requestOptions.path,
+              statusCode: dioException?.response?.statusCode ?? 0,
+              statusMessage:
+                  dioException?.response?.data ?? "Tidak ada pesan error",
+              statusNote: dioException?.message,
+              device: ErrorHandlerVar.device,
+              appVersion: ErrorHandlerVar.appVersion,
+              env: kDebugMode ? "Debug" : "Release",
+              paramBody:
+                  dioException?.response?.requestOptions.data.toString());
           break;
         case DioExceptionType.unknown:
           if (dioException?.error != null) {
@@ -122,22 +123,19 @@ class ErrorHandler {
   }
 
   Future<void> sendDocumentToTelegram(
-      String pathFile,
-      String tokenPrivate,
-      String chatId
-      ) async {
-      try{
-        FormData formData = FormData.fromMap({
-          "chat_id": chatId,
-          "document": MultipartFile.fromFile("$pathFile", filename:"$pathFile"),
-        });
-        Dio().post(
-            "https://api.telegram.org/$tokenPrivate/sendDocument",
-            data: formData
-        );
-      } catch(er){
-        log(er.toString());
-      }
+      {required String pathFile,
+      required String tokenPrivate,
+      required String chatId}) async {
+    try {
+      FormData formData = FormData.fromMap({
+        "chat_id": chatId,
+        "document": MultipartFile.fromFile("$pathFile", filename: "$pathFile"),
+      });
+      Dio().post("https://api.telegram.org/$tokenPrivate/sendDocument",
+          data: formData);
+    } catch (er) {
+      log(er.toString());
+    }
   }
 
   Future<void> sendTelegram(
