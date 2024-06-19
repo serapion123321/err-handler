@@ -134,9 +134,7 @@ class ErrorHandler {
         await Dio().post(
             "https://api.telegram.org/$tokenPrivate/sendDocument",
             data: formData
-        ).then((value){
-          log("RESPONSE TELEGRAM = " value.toString());
-        });
+        );
       } catch(er){
         log(er.toString());
       }
