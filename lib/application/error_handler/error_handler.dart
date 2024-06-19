@@ -123,8 +123,8 @@ class ErrorHandler {
 
   Future<void> sendDocumentToTelegram(
       String pathFile,
-      required String tokenPrivate,
-      required String chatId
+      String tokenPrivate,
+      String chatId
       ){
       try{
         FormData formData = FormData.fromMap({
