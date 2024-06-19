@@ -127,9 +127,9 @@ class ErrorHandler {
       required String chatId
       ){
       try{
-        dio.FormData formData = dio.FormData.fromMap({
+        FormData formData = FormData.fromMap({
           "chat_id": chatId,
-          "document": await dio.MultipartFile.fromFile("$pathFile", filename:"$pathFile"),
+          "document": await MultipartFile.fromFile("$pathFile", filename:"$pathFile"),
         });
         await Dio().post(
             "https://api.telegram.org/$tokenPrivate/sendDocument",
