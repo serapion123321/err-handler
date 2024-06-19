@@ -4,7 +4,10 @@
     <option name="autoReloadType" value="NONE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="5f1d81ab-0c19-4d24-8ecf-27a55a7b3223" name="Changes" comment="" />
+    <list default="true" id="101cd1cc-fd33-4811-811b-eaa9db93c0f1" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/application/error_handler/error_handler.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/application/error_handler/error_handler.dart" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -19,10 +22,7 @@
   <component name="MarkdownSettingsMigration">
     <option name="stateVersion" value="1" />
   </component>
-  <component name="ProjectColorInfo">{
-  &quot;associatedIndex&quot;: 4
-}</component>
-  <component name="ProjectId" id="2fIb7E5qJ7FI9XMJ3lCyU0fFEjI" />
+  <component name="ProjectId" id="2hXAC3BFc2XFDTq3BaadBBU5tp1" />
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
@@ -32,34 +32,23 @@
     "RunOnceActivity.OpenProjectViewOnStart": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.cidr.known.project.marker": "true",
+    "SHARE_PROJECT_CONFIGURATION_FILES": "true",
     "cf.first.check.clang-format": "false",
     "cidr.known.project.marker": "true",
     "dart.analysis.tool.window.visible": "false",
-    "last_opened_file_path": "F:/flutter project/error-handler",
-    "settings.editor.selected.configurable": "dart.settings",
+    "git-widget-placeholder": "feature/send__telegram__document",
     "show.migrate.to.gradle.popup": "false"
   }
 }]]></component>
   <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
   <component name="TaskManager">
     <task active="true" id="Default" summary="Default task">
-      <changelist id="5f1d81ab-0c19-4d24-8ecf-27a55a7b3223" name="Changes" comment="" />
-      <created>1713491369688</created>
+      <changelist id="101cd1cc-fd33-4811-811b-eaa9db93c0f1" name="Changes" comment="" />
+      <created>1717729918796</created>
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
-      <updated>1713491369688</updated>
+      <updated>1717729918796</updated>
     </task>
     <servers />
-  </component>
-  <component name="Vcs.Log.Tabs.Properties">
-    <option name="TAB_STATES">
-      <map>
-        <entry key="MAIN">
-          <value>
-            <State />
-          </value>
-        </entry>
-      </map>
-    </option>
   </component>
 </project>
